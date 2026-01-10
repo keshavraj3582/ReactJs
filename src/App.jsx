@@ -1,30 +1,23 @@
 
-import React,{useState, useStatet} from 'react'
+import React,{useState} from 'react'
 
 const App=()=>{
 
-  const[a,setA]=useState(0);
+  const[a,setA]=useState({name:"Keshav",age:24})
 
-  function IncreaseA(){
-    setA(a+1);
+  const DestructingA=()=>{
+    const newa={...a};
+    newa.name="Raj";
+    newa.age=25;
+    setA(newa);
   }
-
-  function DecreaseA(){
-    setA(a-1);
-  }
-
-  function JumpBy5(){
-    setA(a+5);
-  }
-
 
   return(
     <div>
-      <h1> Value of A is: {a}</h1>
-      <button onClick={IncreaseA}> Increase A </button>
-      <button onClick={DecreaseA}> Decrease A </button>
-      <button onClick={JumpBy5}> Jump By 5 </button>
+      <h1>{a.name} is {a.age} years old</h1>
+      <button onClick={DestructingA}> ChangeA</button>
     </div>
   )
 }
+
 export default App
